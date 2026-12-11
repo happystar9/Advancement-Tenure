@@ -1,0 +1,11 @@
+{
+  "include": ["app", "tests"],
+  "exclude": ["**/__pycache__", ".venv"],
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "standard",
+  "venvPath": ".",
+  "venv": ".venv",
+  "executionEnvironments": [
+    { "root": ".", "extraPaths": ["."] }
+  ]
+}

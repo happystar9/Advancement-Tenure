@@ -1,0 +1,6 @@
+# Client network settings for the Banner (Oracle) connection.
+# Banner requires native network encryption and checksums.
+SQLNET.ENCRYPTION_CLIENT = REQUIRED
+SQLNET.ENCRYPTION_TYPES_CLIENT = (AES256)
+SQLNET.CRYPTO_CHECKSUM_CLIENT = REQUIRED
+SQLNET.CRYPTO_CHECKSUM_TYPES_CLIENT = (SHA512)

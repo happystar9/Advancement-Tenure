@@ -1,0 +1,112 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      target: development
+    ports:
+      - "${FRONTEND_HOST_PORT}:${FRONTEND_PORT}"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "${CHOKIDAR_USEPOLLING}"
+      API_PROXY_TARGET: "${API_PROXY_TARGET}"
+      CI: "${CI}"
+      FRONTEND_HOST: "${FRONTEND_HOST}"
+      FRONTEND_PORT: "${FRONTEND_PORT}"
+    command: sh -c "pnpm install --frozen-lockfile && exec pnpm dev --host ${FRONTEND_HOST} --port ${FRONTEND_PORT}"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+      target: development
+    ports:
+      - "${BACKEND_HOST_PORT}:${BACKEND_PORT}"
+    volumes:
+      - ./backend:/app
+    environment:
+      PORT: "${BACKEND_PORT}"
+      DB_HOST: "${DB_HOST}"
+      DB_PORT: "${DB_PORT}"
+      DB_NAME: "${POSTGRES_DB}"
+      DB_USER: "${POSTGRES_USER}"
+      DB_PASSWORD: "${POSTGRES_PASSWORD}"
+      ORACLE_USERNAME: "${ORACLE_USERNAME:-}"
+      ORACLE_PASSWORD: "${ORACLE_PASSWORD:-}"
+      ORACLE_JDBC_URL: "${ORACLE_JDBC_URL:-}"
+      AZURE_TENANT_ID: "${AZURE_TENANT_ID}"
+      AZURE_CLIENT_ID: "${AZURE_CLIENT_ID}"
+      AZURE_CLIENT_SECRET: "${AZURE_CLIENT_SECRET}"
+      SHAREPOINT_HOSTNAME: "${SHAREPOINT_HOSTNAME}"
+      SHAREPOINT_SITE_PATH: "${SHAREPOINT_SITE_PATH}"
+      OIDC_ISSUER: "${OIDC_ISSUER}"
+      OIDC_AUDIENCE: "${OIDC_AUDIENCE}"
+      OIDC_EMAIL_CLAIM: "${OIDC_EMAIL_CLAIM}"
+      OIDC_CLIENT_ID: "${OIDC_CLIENT_ID}"
+      OIDC_CLIENT_SECRET: "${OIDC_CLIENT_SECRET}"
+      OIDC_REDIRECT_URI: "${OIDC_REDIRECT_URI}"
+      OIDC_POST_LOGOUT_REDIRECT_URI: "${OIDC_POST_LOGOUT_REDIRECT_URI}"
+      OIDC_SESSION_SECRET: "${OIDC_SESSION_SECRET}"
+      OIDC_SCOPE: "${OIDC_SCOPE:-openid profile email}"
+      SMTP_HOST: "${SMTP_HOST:-mailpit}"
+      SMTP_PORT: "${SMTP_PORT:-1025}"
+      EMAIL_FROM: "${EMAIL_FROM:-}"
+      EMAIL_SENDING_ENABLED: "${EMAIL_SENDING_ENABLED:-true}"
+      APP_BASE_URL: "${APP_BASE_URL:-http://localhost:${FRONTEND_HOST_PORT}}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # One-shot: applies pending migrations, then seeds an empty database. Nothing
+  # depends on it, so a broken migration cannot stop the rest from starting;
+  # its output is in `docker compose logs db_init`. After writing a migration,
+  # `docker compose start db_init` applies it (backend/db is bind-mounted).
+  db_init:
+    build: ./backend/db
+    volumes:
+      - ./backend/db:/app/db
+    environment:
+      DB_HOST: "${DB_HOST}"
+      DB_PORT: "${DB_PORT}"
+      DB_NAME: "${POSTGRES_DB}"
+      DB_USER: "${POSTGRES_USER}"
+      DB_PASSWORD: "${POSTGRES_PASSWORD}"
+    command: ["sh", "/app/db/local-init.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB}"
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+      start_interval: 1s
+
+  # Local-only mail catcher: accepts every email sent to mailpit:1025 and shows
+  # it at http://localhost:8025. Nothing is delivered to real inboxes.
+  mailpit:
+    image: axllent/mailpit:v1.33.1@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce
+    ports:
+      - "${MAILPIT_WEB_HOST_PORT:-8025}:8025"
+      - "${MAILPIT_SMTP_HOST_PORT:-1025}:1025"
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - mailpit-data:/data
+
+volumes:
+  postgres-data:
+  frontend_node_modules:
+  mailpit-data:

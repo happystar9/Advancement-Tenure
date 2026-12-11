@@ -1,0 +1,61 @@
+- How would she like to masquerade, will she want to see it like other people with global data or just masquerade only as certain people. 
+- Do Department Chair and Division Dean see or respond to an Addendum to the Letter of Recommendation?
+- Review our Dossier Categories, is there something that we should change? anything missing or that should be removed?
+- Does the A&T committe get the 5-year reviews as well? Does 5-Year Review go straight to Provost then President?
+- Fet Team disagree on Letter of Recommendation flow. 
+- Faculty Development Plan:  How often are these made? Who'se involved in making these? Are they done online or on paper? Does the FET team really look hard at these? Do they need signatures from Chair, Dean, A&T comittee rep etc...?
+Danny Larsen (she is the A&T Chair. )
+
+-Amy Answers from 9/30 meeting
+- Faculty Action Plans vs Faculty Development Plans. 
+- Does A&T see the Action Plan? If it comes from HR no, but from Academics then Yes. If it comes from Dean or Department Chair then yes. FET does not see Action Plans. 
+- Amy is concerned about Action plans, make Admin/Amy be the one to decide if A&T sees this. 
+TODO FOR US: make a decision tree to show who sees which documents. 
+- annual self evaluations document progress towards action plan, dean and chair follow up and document progress, if an Action Plan is created it should be included in the Dossier and thus visible to FET. Current Action Plans are included in the dossier. Documentation of improvement should be included as well. Faculty member can upload other documents with it. Action Plans expire in a year? Maybe only show current ones? TRENT AND AMY WILL PUSH FOR A CHANGE SO THAT ACTION PLANS EXPIRE AT SOME POINT. Deean and Chair meet with faculty member and meet with them again next year and make a new plan if they need to to continue to improve. TRENT WILL PUSH FOR SENATE AND POLICY SO THAT ONLY ANY CURRENT ACTION PLANS BE INCLUDED IN THE DOSSIER.  
+- A&T does not get 5 year reviews, there is a separate comittee that this gets sent to. Post tenure a dean picks 3 people to review a person, there's not like a comittee. These reviews go to the Provost, President, and legislature. (ask Amy for more for this later. Focus on Tenure for now.)
+- FET team can make a version 2 or revision, re-upload the letter/replace the letter.
+- If a member disagrees, it's only one comprehensive review, people can submit their own letter. 
+- any disagreeing letter is not signed by all 3 members. Only Original letter is signed by all 3. 
+- Every member can mark agree on a Comprehensive Review and add comments if they need. 
+- Our software can digitally sign/agree to Letter of Recommendation, have a place for a member to submit their dissenting opinion.
+- Just one addendum, no addendum to an addendum? BE CAREFUL HERE, DON'T OVER LOCK DOWN THE PROCESS. THINK THROUGH THIS FLEXIBILITY, MAYBE WE NEED TO ALLOW IF ADMIN ADDS EXTRA. 
+
+- Letter of Application = Cover Letter THEY ARE THE SAME THING
+    - Post tenure (5 year review) they don't need a Letter of Application but it can be done (make it optional)
+
+- CV, MOU, are required. 
+- HR changes MOU to an LOA (Letter of Agreement) (new faculty are undder LOA)  
+- Past 3 years of syllabi? = not really past 3 years, depends on review. What belongs in Syllabi. 
+    - get info from Amy about what syllabi and other dossier sections need? what they should or shouldn't upload. 
+    - learn WHAT and THE PURPOSE behind each dossier section.
+- Trent or Heber will have copy of new FET rules document. 
+    - Do the new way. We get document from them and do this flow from here on out.
+- Faculty submits One syllabus submitted per course (class syllabus, simple sylabus), per COURSE not SECTION. Syllabi of courses taught since last review.  Amy says leave the syllabi since last 3 years. NOT MASTER SYLLABUS
+- Sample assignments and assessments. 
+- Amy rarely sees people submit things in the Division and Department. Document says stuff. 
+- SELF EVALUATION is important.
+- New document is the Post tenure reviews are 5 years not 3 years. 
+- We may wish a definition of Who is up for review this year. Determine who's up for review by time of hire. The applicant themselves can pull out of advancement but Chair or Dean cannot suspend them. 
+- The tool should make it visible who's up for review. 
+- Division Dean should know if Candidate has submitted profile or turned in things or where they're at in the progress.
+- run a query against banner and put that list in the computer and then Amy or hr can determine on ovoerriding that list for Advancements, Tenure reduction, or more.
+- Advancements mgiht depend on Amy. Faculty members can apply or don't have to apply for advancement. Other faculty members say they don't want to advance farther.
+- Faculty can apply for advancement year after year. Give faculty the chance to understand they're eligable for advancement and steps needed to apply. 
+- Data from ranks, advancement, etc.. is in banner in hr databases.
+- How someone's hired affects what advancements or tenure they're eligable for.
+- If a faculty doesn't hand in a dossier for tenure or Interim then the faculty is fired. 
+- Interim review is at 3 years.
+- Tenure review is at 6 years.
+- Little report to Amy/Admin of everyone required for Interim review, list who has done dossiers, who hasn't started, etc...
+- TODO Omner, Kaden, and Ricardo: compile list of rules we've got from document, send them to Amy, get her to review it and give us her commends. 
+- Amy checks for cover letter, cv, mou, self-evaluations, current-self evaluations, current faculty development plan (ftp?) She checks for syllabi, sample assessments, and annual evaluations from dean or chair. Amy gives out MOU most of the time. 
+- Amy needs to add an MOU to every dossier. Maybe have that added from day 1? 
+- Faculty read only on their annual evaluations. 
+- Department Chair and Division Dean can upload annual evaluation.
+- Chair or Dean do Course Observations as well. They can delegate these to other faculty to do. They're not required but it often happens. 
+- FET doesn't need to see past reviews. Dean and Chair shouldn't see past reviews. Unless the dean or chair is part of the improvement process?
+- Amy needs to see previous reviews, so does A&T Comittee. 
+- Dean shouldn't assign same people to review a faculty over and over and over. 
+- If they come up for tenure, FET team should see only reviews from Interim to Tenure. (Since last time they were reviewed).
+- Reviews are always from last review to now. FET comittee only sees these.
+- A&T comittee sees all reviews. 

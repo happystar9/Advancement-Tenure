@@ -1,0 +1,18 @@
+node_modules
+.pnpm-store
+.env
+.env.*
+!.env.example
+
+.vscode
+
+# Python virtual environments and Ruff cache
+.venv/
+venv/
+.ruff_cache/
+
+# Runtime credentials: never commit or inspect these files.
+.secrets/
+
+# Security scan reports (may contain tokens)
+security-scans/

@@ -1,0 +1,11 @@
+# Versions of merged migrations that are applied NOWHERE (they failed, and rolled
+# back, everywhere they ran), so they may be edited.
+#
+# A merged migration normally never changes. The exception: one that passed CI but
+# failed on dev's real data blocks every later one, because dbmate stops at the
+# first failure, and can only be repaired by editing it. Add its version here IN THE
+# SAME PR as the edit, after the migration Job log or `dbmate status` shows it
+# pending in dev (and prod). lint_migrations.py allows the edit only when the version
+# is newly listed; a repeat repair adds another line. The baseline can never be listed.
+#
+# One version per line; `#` starts a comment.

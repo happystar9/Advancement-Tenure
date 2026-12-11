@@ -1,0 +1,14 @@
+---
+description: Never use emojis in replies, UI copy, comments, or generated files. If need be use SVGs
+alwaysApply: true
+---
+
+# No emojis
+
+Never use emojis anywhere: chat replies, commit messages, comments, docs, UI copy, or generated files.
+
+- Write plain text. If need be you can use SVGs. Do not use emoji characters, emoji shortcodes (`:smile:`), or decorative unicode substitutes (e.g. checkmarks, stars, or icons used as decoration).
+- Prefer words: "done", "warning", "note", "yes", "no".
+- Do not add emojis to mock UI, labels, buttons, or placeholder content unless the user explicitly asks for them.
+
+STOP Trying to run the application to test it, I will test it. You just make sure you didn't ruin it. 

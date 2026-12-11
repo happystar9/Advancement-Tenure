@@ -1,0 +1,35 @@
+name: SAST
+
+# Static analysis over the first-party source, same as badgerAdvance's sast job.
+#
+# semgrep is pinned: a check that blocks merges must not change underneath us.
+# Bumping it is a deliberate PR, not a surprise on an unrelated one.
+#
+# False positives from rules worth keeping get an inline
+# `# nosemgrep: <full-rule-id>` at the site, so the rule stays armed everywhere
+# else. Never blanket-suppress with a bare `# nosemgrep`.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Semgrep
+        run: |
+          uvx semgrep@1.175.0 scan \
+            --metrics=off \
+            --error \
+            --config p/default \
+            --config p/secrets \
+            backend/app frontend/src

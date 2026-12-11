@@ -1,0 +1,19 @@
+Faculty
+- get rid of past progress, but we like 3rd option progress progression
+- show past letters of recommendation? Can faculty see these letters of recommendation
+- progress wise, show current and next and maybe percentage of progress on current. Maybe nothing else? Make progress bar take less space. 
+- condense dossier, make it more important. 
+- keep link to see past dossiers
+
+Dept. Chair
+- global TODO list that pops out from the side
+- get rid of current sidebar
+- We like option 3, get rid of the top tiles
+- in option 3, replace top tiles with graph from option 1
+
+Pres.
+- must request access for seeing the dossier, we like option 4
+
+BoT:
+- must request access for seeing the dossier, we like option 4
+

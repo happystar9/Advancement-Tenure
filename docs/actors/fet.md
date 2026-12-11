@@ -1,0 +1,61 @@
+# FET
+
+Ease is rated 5 (best, easiest) to 1 (worst, hardest).
+
+- SEE
+    - [x] Each assigned candidate (ease 5)
+    - [x] Review type (advancement, tenure, both) (ease 5)
+    - [x] Their role on the team (member or lead) (ease 5)
+    - [x] Due date for the preliminary packet (8th Friday) (ease 5)
+    - [x] Due date for responses (10th Friday / two weeks after the draft letter) (ease 5)
+    - [x] Due date for the final packet (end of the semester) (ease 5)
+    - [x] Faculty member's department (ease 5)
+    - [x] Faculty member's division (ease 5)
+    - [ ] Modality the faculty member teaches (face-to-face, online, IVC) (ease 1)
+    - [ ] Candidate's schedule (maybe this is scope creep? They can see this in MySnow, maybe link them to it in MySnow?) (QOL Extra) (ease 1)
+    - [x] Full dossier
+        - [x] Cover letter (ease 4)
+        - [x]Current curriculum vitae (ease 4)
+        - [x] Most recent MOU and past Snow MOUs (ease 4)
+        - [x] Faculty Development Plan (Form B) (ease 4)
+        - [x] Self-evaluations (Forms A1 and A2) (ease 4)
+        - [x] Syllabi for all courses taught in the past three years (ease 4)
+        - [x] Sample assignments and assessments (ease 4)
+        - [x] Division or department materials (ease 4)
+        - [x] Annual evaluations from chairs and deans (ease 4)
+        - [x] Other (Supporting Docs) (ease 4)
+    - [x] Student evaluations (Link) (ease 4)
+    - [x] Course Observation Forms (Form C), one per observer (ease 5)
+    - [x] Comprehensive Review (Form D) — view all forms (additional Comprehensive Review forms are uploaded if a member disagrees with the group Comprehensive Review) (ease 4)
+    - [x] Letter(s) of Recommendation (ease 5)
+    - [x] Any Addendums to Letter of Recommendation if applicable (ease 1)
+    - [x] Candidate's written response to Letter of Recommendation with any supporting files (ease 4)
+    - [x] Department chair's written response to Letter of Recommendation with any supporting files (ease 4)
+    - [x] Dean's written response Letter of Recommendation with any supporting files (ease 4)
+    - [x] Signature status of each FET member on the letter (ease 5)
+    - [x] Separate evaluation letter from a team member, if the team does not agree (ease 4)
+    - [x] Acnowledgement of all Evaluation Letters and Comprenehsive Reviews (ease 5)
+    - [x] Timed expiry for access to FET team: access ends 6 months after being put on the team, or sooner when the packet is sent to the Provost. An admin can grant a new window of 1 to 24 months. After that the person can no longer see the FET team or data on the faculty member that FET team was assigned to (ease 3)
+
+- DO
+    - [ ] Request any additional materials needed (ease 2)
+    - [x] File at least one completed classroom observation form per FET member (ease 4)
+    - [x] FET Team should have at least one classroom observation per modality that the professor uses to teach. (Not hard requirement able to do all modalities) (ease 3)
+    - [x] Edit Comprehensive Review (Form D) while evaluating the dossier and other materials (ease 4)
+    - [x] Ability to fill out additional Comprehensive Review if FET member disagrees with group's Comprehensive Review (ease 4)
+    - [x] Acknowledge/Agree with each completed Comprehensive Review form (ease 4)
+    - [x] Upload own Letter of Recommendation if member disagrees with Group Letter of Recommendation (ease 4)
+    - [x] Acknowledge/Agree with each Letter of Recommendation (not dissent) (ease 4)
+    - [x] Receive written responses from the candidate, department chair, and dean (ease 4)
+
+- [ ] FET LEAD
+    - [x] Upload the primary Letter of Recommendation from the team's input (ease 4)
+    - [x] Upload Comprehensive Review once all Acknowledged (ease 4)
+    - [x] Submit to Dean, Dept. Chair, and Faculty after FET team acknowledges/signs all Comprehensive Reviews and Letters of Recomendation. (can sign Comp Reviews) (ease 4)
+    - [x] Submit the final packet to A&T by the end of the semester: (ease 4)
+        - [x] FET letter(s) (signed/acknowledged by all FET members) (and Addendum if necessary)
+        - [x] Comprehensive Review(s) (Form D) (signed/acknowledged by all FET members)
+        - [x] Course observation forms (at least one from each FET member and at least one per modality that Faculty Under Review teaches.)
+        - [x] Response letters from the candidate, dean, and department chair
+        - [x] Dossier
+    - [ ] Add Addendum if necessary based on feedback from Dean, Chair, and Faculty member (ease 2)

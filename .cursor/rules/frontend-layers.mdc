@@ -1,0 +1,10 @@
+---
+description: Frontend api vs hooks layering
+alwaysApply: true
+---
+
+# Frontend layers
+
+- Fetch functions go in `api/`. No React.
+- If it has React state or query cache, it goes in `hooks/` and calls `api/`.
+- Pages and components import hooks, not `api/`.

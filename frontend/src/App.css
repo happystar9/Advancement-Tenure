@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  /* Badger Blue — #1E376C sits at 700 */
+  --color-badger-50: #f4f6fb;
+  --color-badger-100: #e5eaf6;
+  --color-badger-200: #c9d5ed;
+  --color-badger-300: #9eb3e0;
+  --color-badger-400: #6285d0;
+  --color-badger-500: #345cb2;
+  --color-badger-600: #28498f;
+  --color-badger-700: #1e376c;
+  --color-badger-800: #152851;
+  --color-badger-900: #101d37;
+  --color-badger-950: #0b1322;
+
+  /* Snow College Orange — #FAA634 sits at 500 */
+  --color-orange-50: #fff6eb;
+  --color-orange-100: #ffecd2;
+  --color-orange-200: #fdd8a5;
+  --color-orange-300: #fbc374;
+  --color-orange-400: #fbb451;
+  --color-orange-500: #faa634;
+  --color-orange-600: #e98d0c;
+  --color-orange-700: #b36f0f;
+  --color-orange-800: #81510e;
+  --color-orange-900: #59390d;
+  --color-orange-950: #342209;
+
+  /* Light gray (white shifted cooler/gray) */
+  --color-gray-50: #eeeff2;
+  --color-gray-100: #e2e4e9;
+  --color-gray-200: #cccfd6;
+  --color-gray-300: #b0b5bf;
+  --color-gray-400: #9096a2;
+  --color-gray-500: #6f7785;
+  --color-gray-600: #575e6b;
+  --color-gray-700: #3f4550;
+  --color-gray-800: #272c34;
+  --color-gray-900: #1a1d23;
+  --color-gray-950: #111318;
+
+  --animate-upload-progress: upload-progress 1.2s ease-in-out infinite;
+
+  --animate-due-pulse: due-pulse 1.6s ease-in-out infinite;
+
+  @keyframes due-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 2px var(--color-red-300);
+    }
+
+    50% {
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-red-500) 35%, transparent);
+    }
+  }
+
+  @keyframes upload-progress {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(300%);
+    }
+  }
+}
+
+/* Hides the browser's own scroll bar where SteadyScrollbar draws one; the element still scrolls. */
+@layer components {
+  .hidden-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .hidden-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Keeps content that hangs past the page shell (open menus, popovers) on the page background. */
+@layer base {
+  html,
+  body {
+    background-color: var(--color-gray-50);
+  }
+}

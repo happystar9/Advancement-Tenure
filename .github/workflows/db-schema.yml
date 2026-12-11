@@ -1,0 +1,103 @@
+name: DB Schema
+
+# Lints the migrations, applies all of them to an empty Postgres 17 with the same
+# migrate.sh deploys use, fails if the committed backend/schema.sql differs from
+# the result, then checks seed.sql still loads on top.
+#
+# Gitea only: the job reaches the service container by name, which works on the
+# Gitea runner but not on GitHub's VM runners.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/db/**'
+      - 'backend/schema.sql'
+      - '.github/workflows/db-schema.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/db/**'
+      - 'backend/schema.sql'
+      - '.github/workflows/db-schema.yml'
+
+jobs:
+  db-schema:
+    name: DB schema
+    if: github.server_url != 'https://github.com'
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        # Pinned; keep in step with docker-compose.yml, backend/db/Dockerfile and
+        # the facultyreview-dev db Deployment in gitops.
+        image: postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+        env:
+          POSTGRES_DB: facultyreview
+          POSTGRES_USER: facultyreview
+          POSTGRES_PASSWORD: ci-only
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U facultyreview -d facultyreview"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 60
+
+    env:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: facultyreview
+      DB_USER: facultyreview
+      DB_PASSWORD: ci-only
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The lint compares against main's migrations.
+          fetch-depth: 0
+
+      - name: Lint migrations
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            python3 backend/db/lint_migrations.py --base "$BASE"
+          else
+            python3 backend/db/lint_migrations.py
+          fi
+
+      - name: Install PostgreSQL 17 client and dbmate
+        run: |
+          SUDO=$(command -v sudo || true)
+          $SUDO apt-get update -qq
+          $SUDO apt-get install -y -qq postgresql-common >/dev/null
+          $SUDO /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          $SUDO apt-get install -y -qq postgresql-client-17 >/dev/null
+          psql --version
+
+          # PGDG drops old minors, so the client cannot be pinned exactly. dump-schema.sh
+          # uses the pinned image's pg_dump (17.11); a different minor can change the
+          # dump's formatting, so flag it instead of failing on it.
+          v=$(pg_dump --version | grep -oE '17\.[0-9]+' | head -1)
+          [ "$v" = "17.11" ] || echo "::warning::CI pg_dump is $v but the pinned Postgres image is 17.11; if the schema check fails on formatting only, bump the image pin."
+
+          # Same version as backend/db/Dockerfile.
+          curl -fsSL -o /tmp/dbmate https://github.com/amacneil/dbmate/releases/download/v2.36.0/dbmate-linux-amd64
+          echo "47e284b3d8cbad1ba5f090495aa05afd1bbd5f35e2ed5577aad06da74ce780ce  /tmp/dbmate" | sha256sum -c -
+          $SUDO install -m 755 /tmp/dbmate /usr/local/bin/dbmate
+          dbmate --version
+
+      - name: Apply migrations
+        run: sh backend/db/migrate.sh
+
+      - name: Check backend/schema.sql is up to date
+        run: |
+          PGPASSWORD="$DB_PASSWORD" pg_dump --schema-only --no-owner --no-privileges \
+            -h "$DB_HOST" -U "$DB_USER" "$DB_NAME" \
+            | sh backend/db/normalize-dump.sh > /tmp/schema.sql
+          if ! diff -u backend/schema.sql /tmp/schema.sql; then
+            echo "::error::backend/schema.sql is stale. Run backend/db/dump-schema.sh and commit the result."
+            exit 1
+          fi
+
+      - name: Load seed.sql
+        run: PGPASSWORD="$DB_PASSWORD" psql -X -v ON_ERROR_STOP=1 --single-transaction -h "$DB_HOST" -U "$DB_USER" -f backend/db/seed.sql "$DB_NAME" >/dev/null

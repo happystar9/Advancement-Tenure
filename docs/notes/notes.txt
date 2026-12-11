@@ -1,0 +1,212 @@
+Class:
+EPICS - n slices of the app
+Prioritize the EPICS
+Prototype each EPIC
+
+Take each EPIC and:
+Prototype in detail
+Code (repeat the prototype as needed)
+Demo
+
+App
+
+Log actions of all
+
+BoT - Request access
+President - Request access
+Provost - Request access
+
+Admin - Everything, def AMY
+Dean - Create FET, List of faculty needing FET
+Chair - Course observations, Letters of Recommendation
+
+Senate
+A&T - Browse Faculty Dossier
+FET - Dossier, crud observations
+
+Faculty - 
+
+Links - should expire soon after
+Sharing policies
+Expiry when removed from position
+
+Questions:
+How are they logging in? What will their credentials be? -- log in with Snow Account eventually.
+What does the Admin want to see (audit logs wise)? --Start with raw logs, refine from there
+Do they (A&T up) see all three letters or only the Dean's? -- Yes they see all letters
+
+What's the user story for sharing links? Who needs to see these? Does the link open in our app, or share the pdf with anyone, or something else?
+User story for working on letter of recommendation. (write letter in our software vs word?) - upload
+User story for course observations, are they uploading it? - upload
+
+Have things they need to put into the dossier
+Purpose of the fet
+
+Questions:
+-can faculty see letters of recommendation? ( Answer: allowed to see up to what the FET chair writes. Do not see fet course evals, but do get to rebut the FET chair letter. He has a time limit to respond. FET chair can change letter based on rebuttal.)
+- How much of profile should faculty see? (Answer: show them everything)
+- If it's a 5 year review, what happens when the BOT rejects the application? (Answer: 5 year review stops at the President)
+- Who can nominate a professor for advancement? The Dean? Admin? Fellow Professor? ( Answer: Division Dean makes this)
+- Who can nominate for tenure? Can the professor mark that they're ready? Does Admin or Dean do something? (Answer: Division Dean)
+- (Answer: Let admin masquerade what role they want so they can do whatever they want. )
+- (answer: show faculty who haven't had a review in the last 5 years)
+- What happens when the President rejects a 5 year review? (Answer: don't care)
+
+- Provost needs to be able to see course observations, dossier, etc... Let them navigate to it.
+
+
+
+Questions Pt 3:
+Who is able to respond to a faculty rebuttal? See it? (Answer: All of the fet team)
+Can we have them write course observations on our software or will they just download and edit a doc / pdf? (Answer: in our software or pdf)
+What are the most important parts of the Dossier? 
+
+- Faculty
+-- Keep profile as a separate page
+-- Make sure they are dropdown to see all files on Dossier, not a list. 
+-- Keep the tabs for dossier, Fet letter.  
+
+Faculty don't need to see progress for anything until they are part of a FET review
+The dossier could be accessed through a link that just dumps them into the dossier page
+
+
+Sept. 2, 2026 (In class with Heber)
+Faculty
+- timestamped on Dossier file uploads (make everything timestamped)
+- Faculty won't see progress bar or TODO until after FET team is assigned to them.
+- considered a tree nav for file uploads?
+- rebuttal of LoR allow attach files
+- mark when dossier is done/submit dossier. (timestamp that please)
+- Faculty only needs to see timeline of them through Post FET team. (end after Fet team is done)
+- Prep specific sections for the Dossier? 
+- replace LoR, don't save past versions or past iterations. 
+- All 3 FET members need to sign the LoR that the FET chair writes.
+- 
+
+FET
+- fix fake data, see who you are in the fet team. 
+- change "Review" tab to be "Course Observation"
+- maybe make the Course Observation a form that they can fill in?
+- course evals tab they need summary (don't show them the 400 course evals from a given semester) (low priority, give them a link to course eval system?)
+
+
+Division Dean
+- replace Overall progress with a "Assignments at 88%, FET completions at 12%, etc..."
+- Dean has to make FET, review FET progress, and read / write LoR. Is this page making these things easy to find and do?
+- remove FET team to FUR and Fur to FET :)
+- keep divison column when looking for faculty
+- set role for a fet team.
+- Give dean ability to drill down on FET team to person and their information without LoR being written/submitted.
+- FIX ACRONMYMS AND MAKE THEM FULL LENGTH WORDS
+- dashboard with a summary of where my needed actions are at. (status of my actions and leading them to the actions)
+- dean 2nd page needs to manage existing FET teams
+
+Admin
+- needs more granularity on how and who they masquerade as. (see through the eyes of johnny faculty, as sam fet member, as fet team, as this specific division dean, etc...)
+
+- timestamp a lot of things
+- on forms date submitted, date modified, date created, etc...
+
+
+- Questions for Trent, Heber, and AMY
+-- Should Dept chair (and other positions?) see a full progres bar? Or just their upcoming and current tasks (responses to FET letter)
+-- Decided for wireframe: My Profile uses role summary metrics (option B) + personalized task list — not a full progress bar for chair/dean. Progress card and Tasks card are separate. Todos are personalized from the person’s roles (everyone includes faculty base; duty roles add more todos). Every role can upload/maintain their own dossier on My Profile. Dashboard remains ops on others.
+-- Should Fet send to specific people (faculty, dean, etc...) or one big submit to all button?
+-- on 1 year and 3 year reviews do Faculty still get a chance to respond to Dept. Chair or Dean review?
+-- 
+
+DESIGN CHOICES:
+- Dossier is defined as docs uploaded between end of last REview and start of Next REview. Due date on Dossie = Start date of Upcoming Review
+- 
+
+
+FAWCETT MEETING Notes
+Faculty
+- upload multiple files to dossier at a time.
+- law changed recently on review timeframe? Tenure reviewed every 3 years by dean, after Tenure now you are reviewed every 5 years.
+- Fawcett may get us a comprehensive list of Dossier categories?
+- Fawcett may give us a page on how he thought it should be designed.
+- faculty needs Cover Letter, CV, MOU, Faculty Development Plan, Self Evals, Sample Syllabi, Sample Assignments + Assessments, Division + Department Materials ("Other" category for weird things)
+- Application and Petagogical statement? State changed laws recently. They're "cracking down" on things. Pedagogical statement might not be there anymore. 
+- Fawcett check on Petagogical statement. 
+- Before this goes to A&T the faculty wish to challenge it. They Submit Response and DATE TIMESTAMP the faculty's response. 
+- Can FET team change their letter after reading a faculty's response or after submission? Candidate, Chair, and Dean review it? Each write a brief response. Then it goes to FET to submit to A&T. 
+Fet member
+-  Candidate dashboard on Fawcett paper = Fet team tab.
+- TODO research the name of the tab navigation? :)
+- Annual, 3 year completions, etc... whole thing is Dossier?
+- Sometimes FET tries to observe one OF EACH CLASS that faculty teaches.
+- TODO What happens when one FET member cannot do an observation? Allow it, but flag it.
+- Fawcett likes the dates. A&T Comittees vs Administrators. A&T gives faculty protection from administration political whims.
+- Snow doesn't worry about the research component of Research, Teaching, and Service that A&T proves quality of. 
+- Faculty Development Plan, review every 6 months for next year, if you no show improvement then we fire you. (18 months from bad professor to being fired)
+- As long as course evals go it should be good. 
+- FAWCETT will crash meeting Wednesday to let us know if Dossier encapsulates everything including reviews, action plan, and other files or just Dossier categories
+- Formally Dossier is owned by institution, not faculty. 
+- Chair's annual evals should update into Dossier too?
+- TODO In Faculty tab on MySnow we could embed our page there as a sub "A&T tab" in the MySnow Faculty tab?
+- TODO Terms of Design make sure it matches the colors and format of MySnow. 
+- TODO make our fake data names better
+- FAWCETT will find out when/if mr faculty see the Course Observation before it's submitted, with the FET Letter, or not at all.
+- TODO allow faculty to upload a pdf of the Course Observation form or fill it out online.
+- Maybe have AI parse the physical upload into our form? I don't know
+- TODO add ability to upload pdf of the Comprehensive Form (Only if it doesn't require signatures of all three FET members)
+- TODO look into how to get FET members to "sign" it or agree with it online (Only if the thing is locked in so that it can't be changed after the fet members mark agree).
+- Fawcett will check to see if FET member who disagrees with comprehensive review can submit their own letter/document. 
+- TODO need digital signatures of FET team on Letter of Recommendation. A button AND DATE STAMP to show when they aggree with it.
+FET Lead
+- TODO after FET Lead submits it, then FET team will sign it. 
+- Fawcett will find out if FET signs draft vs signs final version of Letter of Recommendation.
+- we have faculty dean where they return to faculty after dean term is done. 
+- Fawcett will find out if FET sends draft LoR to everyone, or targets faculty first, then dean, then chair, etc... or...
+Department Chair
+- HEADS UP: the annual review data (who is up for it) isn't going to be an easy query. What about Adjunct vs hired on full time in December, what about those who are half a year off, etc...
+- TODO how are we going to populate the Annual Review table?
+- We might have to change it to "everyone in their department" and they know who to review. 
+- TODO dept. Chair fills out Course Eval. Same form, automatically attach it to Annual Review person's dossier.
+- TODO columns of faculty in department, keep rank, rename tenure to "track (professional, adjunct, etc...)", define "last completed" column better. Maybe add a "status" column (in FET, in A&T, building Dossier, etc...) Chair needs to quickly see where someone is. 
+- TODO Add Fawcett to the Repo. He wants to see what we're doing. He wants to be able to show the clickable path to other people.
+- TODO Chair needs to upload documentation showing faculty is or is not improving per Faculty Action Plan. Call it a "Chair Concern?"
+- Fawcett will find out how much of Faculty Action Plan should be online in our system.  
+Division Dean
+- Chairs and Deans can put them on a Faculty Action Plan if someone isn't performing well on one or more reviews.
+- TODO on Chair and Dean allow them to make and track Faculty Action Plans. Main focus of A&T is how good is your teaching, second focus is your service to Snow and Community
+- TODO Dean needs to upload documentation showing faculty is or is not improving per Faculty Action Plan. Call it a "Chair Concern?"
+- TODO Amy Noblett (Knoblet?) (Admin) needs to be able to create a FET 
+- TODO Fawcett likes fet team due date. and the review type. due date is put in by Dean each semester? (autopopulate this?)
+- Adding Faculty to a FET needs to have at least one person outside division. 
+- TODO make sure it's FULL TIME faculty on a FET team. (maybe still show adjunct in selection, give them the option but maybe discourage it)
+- TODO make FET team being tenured a warning, not required. 
+- TODO merge the serarching for faculty for a FET team, maybe not two popups for it? Current is a bit clunky, make it smoother
+- TODO columns of faculty in department, keep rank, rename tenure to "track (professional, adjunct, etc...)", define "last completed" column better. Maybe add a "status" column (in FET, in A&T, building Dossier, etc...) Chair needs to quickly see where someone is. 
+A&T Comittee
+- TODO find out if we need to document A&T Comittee interviewing each person
+- TODO make numbers realisitc of 15-25 people up for review and under review.
+- A&T focuses on letter that FET, Chair, and Dean writes. IF THERE ARE CONCERNS IN THE LETTERS the comittee is more vigilant in examining you and asking about the concerns.
+- CAN A FACULTY UPLOAD A COURSE EVALUATION? YES?
+Provost
+- provost doesn't look at the letters at all unless he's got some legal allegation. 
+President
+- Pres needs everyone A&T recommends for advancement
+- Fawcett will find out if President marks yes in MySnow? Or elsewhere? Currently after A&T approves these the provost gets an email on them, makes sure no pending legal things are going on, (if yes legal problems then he can pull them from the list), President then gets the list and it is a more formal process. President rarely does anything but approve. On request, if care to know, here's info...
+- president's notification may be just a memo.  
+Board of Trustees
+- TODO they won't want to see their dashboard/table 99% of time, maybe make the table appear by request? If they have questions about john doe then they can request more info...
+- board of trustees votes in a public meeting by raise of hands to approve/disprove the tenure. 
+- BoT would be annoyed to log into MySnow to click Approve on everyone. 
+- President's secretary would go in and approve all of them, that's a whole mess that we want to avoid it. 
+- IT may be the ones to update this based on public BoT meeting results.
+- TODO get rid of the approve/deny button for sure. 
+Admin
+- TODO go through admin page with Amy
+- TODO needs a way to change/fix tables if our queries are wrong. Don't have queries overwrite her fix. 
+- TODO may need a way to change all data in tables. 
+- Amy meets weekly with the Deans. 
+- TODO let admin create FET teams for the deans.
+- TODO let admin upload anything for anyone.
+- Admin may need to give faculty their most current copy of MOU again. IT'S LIKELY THAT ADMIN (AMY) WILL UPLOAD A FACULTY'S MOU TO THEIR DOSSIER FOR THEM.
+- TODO in logs show that admin created/did something even when masquerading as someone else. 
+
+September 21, 2026
+In class:
+- Make the flows better for everything here

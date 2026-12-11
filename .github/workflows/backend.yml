@@ -1,0 +1,124 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-lint:
+    name: Backend lint
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint Python with Ruff
+        uses: astral-sh/ruff-action@v3
+        with:
+          src: "./backend/app ./backend/tests"
+          version-file: backend/requirements-dev.txt
+
+  backend-typecheck:
+    name: Backend typecheck
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Set up Python
+        run: uv python install 3.11
+
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.11
+          uv pip install --require-hashes -r requirements-dev-lock.txt
+
+      - name: Typecheck with Pyright
+        run: uv run --no-project pyright
+
+  backend-test:
+    name: Backend test
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Set up Python
+        run: uv python install 3.11
+
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.11
+          uv pip install --require-hashes -r requirements-dev-lock.txt
+
+      - name: Test
+        run: uv run --no-project python -m pytest
+
+  # Gitea only, like db-schema.yml: the job reaches the service container by name,
+  # which works on the Gitea runner but not on GitHub's VM runners.
+  backend-integration:
+    name: Backend integration test
+    if: github.server_url != 'https://github.com'
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        # Pinned; keep in step with docker-compose.yml and db-schema.yml.
+        image: postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+        env:
+          POSTGRES_DB: facultyreview
+          POSTGRES_USER: facultyreview
+          POSTGRES_PASSWORD: ci-only
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U facultyreview -d facultyreview"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 60
+
+    env:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: facultyreview
+      DB_USER: facultyreview
+      DB_PASSWORD: ci-only
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Set up Python
+        run: uv python install 3.11
+
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.11
+          uv pip install --require-hashes -r requirements-dev-lock.txt
+
+      - name: Integration test
+        env:
+          # Fail instead of skip if Postgres is unreachable, so the job cannot pass with zero tests.
+          INTEGRATION_REQUIRED: "true"
+        run: uv run --no-project python -m pytest tests/integration

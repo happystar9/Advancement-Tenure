@@ -1,0 +1,144 @@
+name: Deploy Dev
+
+# On push to main: build + push the api/client images, then write the new
+# tag and digest into the gitops repo. Argo CD syncs from there. No kubectl.
+#
+# Lives in .github/ rather than .gitea/ because Gitea only reads .github/workflows
+# when .gitea/workflows does not exist; adding that directory would silently stop
+# the lint/test workflows from running on Gitea. The job-level `if` keeps this
+# from running on the GitHub mirror, which has no registry, buildkitd or secrets.
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
+      - 'mockup/**'
+      - '.github/**'
+      - '.claude/**'
+      - '.cursor/**'
+      - '.cursorignore'
+      - '.gitignore'
+      - 'AGENTS.md'
+      - 'example.env'
+      - 'docker-compose.yml'
+      - 'backend/tests/**'
+  # Merging this file alone does not trigger a deploy (.github/** is ignored),
+  # so the first one is started by hand from the Actions tab.
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: true
+
+env:
+  REGISTRY: dockerrepo.snow.edu:5000
+  API_IMAGE: dockerrepo.snow.edu:5000/facultyreview-api
+  CLIENT_IMAGE: dockerrepo.snow.edu:5000/facultyreview-client
+  BUILDKIT_HOST: tcp://buildkitd:1234
+  GITOPS_REPO: ssh://git@git.snow.edu:30222/appdev/gitops.git
+  GITOPS_PATH: manifests/facultyreview-dev
+
+jobs:
+  build-and-deploy:
+    if: github.server_url != 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute image tag (immutable, from commit SHA)
+        id: tag
+        run: echo "tag=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Install buildctl (BuildKit client)
+        run: |
+          VER=v0.17.2
+          curl -fsSL "https://github.com/moby/buildkit/releases/download/${VER}/buildkit-${VER}.linux-amd64.tar.gz" \
+            | tar -xz -C /usr/local bin/buildctl
+          buildctl --version
+
+      - name: Registry auth for push
+        run: |
+          mkdir -p ~/.docker
+          auth=$(printf '%s:%s' "${{ secrets.DOCKER_REGISTRY_USERNAME }}" "${{ secrets.DOCKER_REGISTRY_PASSWORD }}" | base64 -w0)
+          printf '{"auths":{"%s":{"auth":"%s"}}}' "$REGISTRY" "$auth" > ~/.docker/config.json
+
+      # `production` is the snow-fastapi-builder/-oracle image; the `development`
+      # stage in the same Dockerfile is what docker compose builds.
+      - name: Build & push API image
+        run: |
+          buildctl --addr "$BUILDKIT_HOST" build \
+            --frontend dockerfile.v0 \
+            --local context=backend \
+            --local dockerfile=backend \
+            --opt target=production \
+            --output type=image,name=$API_IMAGE:${{ steps.tag.outputs.tag }},push=true \
+            --metadata-file api-meta.json
+
+      # No VITE_* build-args: their values are the same in every environment and
+      # live as defaults in frontend/Dockerfile.
+      - name: Build & push Client image
+        run: |
+          buildctl --addr "$BUILDKIT_HOST" build \
+            --frontend dockerfile.v0 \
+            --local context=frontend \
+            --local dockerfile=frontend \
+            --opt target=production \
+            --output type=image,name=$CLIENT_IMAGE:${{ steps.tag.outputs.tag }},push=true \
+            --metadata-file client-meta.json
+
+      - name: Read image digests
+        id: digests
+        run: |
+          for name in api client; do
+            digest=$(python3 -c "import json;print(json.load(open('${name}-meta.json'))['containerimage.digest'])")
+            echo "${name}=${digest}" >> "$GITHUB_OUTPUT"
+            echo "${name}=${digest}"
+          done
+
+      - name: Install kustomize
+        run: |
+          VER=v5.4.3
+          curl -fsSL "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2F${VER}/kustomize_${VER}_linux_amd64.tar.gz" \
+            | tar -xz -C /usr/local/bin kustomize
+          kustomize version
+
+      - name: Update image tags and digests in gitops repo
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          API_DIGEST: ${{ steps.digests.outputs.api }}
+          CLIENT_DIGEST: ${{ steps.digests.outputs.client }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          echo "${{ secrets.GITOPS_DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p 30222 git.snow.edu >> ~/.ssh/known_hosts 2>/dev/null
+
+          git clone "$GITOPS_REPO" gitops
+          cd "gitops/$GITOPS_PATH"
+
+          kustomize edit set image \
+            "$API_IMAGE:$TAG@$API_DIGEST" \
+            "$CLIENT_IMAGE:$TAG@$CLIENT_DIGEST"
+          grep -A9 '^images:' kustomization.yaml
+
+          git config user.name "gitea-actions"
+          git config user.email "actions@snow.edu"
+          git commit -am "facultyreview-dev: deploy ${TAG} (from ${{ github.repository }}@${{ github.sha }})"
+
+          # Other repos push to this same gitops repo, so main can move between
+          # the clone and the push. Each app only edits its own manifests/<app>/
+          # directory, so a rebase cannot conflict.
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            if git push origin main 2>/dev/null; then pushed=1; break; fi
+            echo "push rejected (attempt ${attempt}/5); rebasing onto origin/main"
+            git pull --rebase origin main || { echo "rebase onto origin/main failed" >&2; exit 1; }
+            sleep $(( (RANDOM % 5) + 2 ))
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "could not push to gitops after 5 attempts" >&2
+            exit 1
+          fi

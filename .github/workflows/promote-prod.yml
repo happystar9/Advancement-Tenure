@@ -1,0 +1,125 @@
+name: Promote to Prod
+
+# Manual gate. Copies an ALREADY-BUILT artifact from the dev manifest to the prod
+# manifest. There is deliberately no build step here: promotion must be incapable
+# of producing new bytes.
+#
+# There is no prod deployment yet. Until manifests/facultyreview-prod exists in
+# the gitops repo (and an apps/facultyreview-prod.yaml points Argo CD at it),
+# this stops before changing anything.
+#
+# Prod's database is upstream postgres; its schema comes from the migration Job,
+# which runs backend/db from the same API image as dev, so it applies exactly the
+# migrations dev ran and never loads seed data.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag to promote (blank = whatever dev currently runs)"
+        required: false
+        default: ""
+
+env:
+  API_IMAGE: dockerrepo.snow.edu:5000/facultyreview-api
+  CLIENT_IMAGE: dockerrepo.snow.edu:5000/facultyreview-client
+  GITOPS_REPO: ssh://git@git.snow.edu:30222/appdev/gitops.git
+  GITOPS_DEV_PATH: manifests/facultyreview-dev
+  GITOPS_PROD_PATH: manifests/facultyreview-prod
+
+jobs:
+  promote:
+    if: github.server_url != 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone gitops
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          echo "${{ secrets.GITOPS_DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p 30222 git.snow.edu >> ~/.ssh/known_hosts 2>/dev/null
+          git clone "$GITOPS_REPO" gitops
+
+      - name: Check a prod deployment exists
+        run: |
+          if [ ! -f "gitops/${GITOPS_PROD_PATH}/kustomization.yaml" ]; then
+            echo "::error::${GITOPS_PROD_PATH} does not exist in the gitops repo yet; there is no prod to promote to."
+            exit 1
+          fi
+
+      - name: Install kustomize
+        run: |
+          VER=v5.4.3
+          curl -fsSL "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2F${VER}/kustomize_${VER}_linux_amd64.tar.gz" \
+            | tar -xz -C /usr/local/bin kustomize
+          kustomize version
+
+      - name: Resolve the artifact to promote
+        id: resolve
+        run: |
+          # Read the pin from the RENDERED output rather than parsing
+          # kustomization.yaml: `kustomize edit set image` rewrites that file, and
+          # the rendered image reference is exactly what Argo CD applies.
+          set -euo pipefail
+          refs=$(kustomize build "gitops/${GITOPS_DEV_PATH}" \
+            | grep -oE 'dockerrepo\.snow\.edu:5000/facultyreview-(api|client):[A-Za-z0-9._-]+@sha256:[a-f0-9]{64}' \
+            | sort -u)
+          echo "resolved refs:"; echo "$refs"
+
+          api_ref=$(echo "$refs" | grep -- '-api:' || true)
+          client_ref=$(echo "$refs" | grep -- '-client:' || true)
+          if [ -z "$api_ref" ] || [ -z "$client_ref" ]; then
+            echo "could not resolve both images from ${GITOPS_DEV_PATH}; saw:" >&2
+            echo "$refs" >&2
+            exit 1
+          fi
+
+          tag=$(echo "$api_ref" | sed -E 's/.*:([^:@]+)@.*/\1/')
+          other=$(echo "$client_ref" | sed -E 's/.*:([^:@]+)@.*/\1/')
+          if [ "$other" != "$tag" ]; then
+            echo "dev pins mismatched tags ($tag vs $other); refusing to promote a split artifact" >&2
+            exit 1
+          fi
+          if [ -n "${INPUT_TAG:-}" ] && [ "$INPUT_TAG" != "$tag" ]; then
+            echo "dev pins tag $tag, not $INPUT_TAG. Promote what dev ran, or build that tag first." >&2
+            exit 1
+          fi
+
+          {
+            echo "tag=$tag"
+            echo "api_digest=$(echo "$api_ref" | sed -E 's/.*@(sha256:[a-f0-9]+)$/\1/')"
+            echo "client_digest=$(echo "$client_ref" | sed -E 's/.*@(sha256:[a-f0-9]+)$/\1/')"
+          } >> "$GITHUB_OUTPUT"
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+
+      - name: Pin prod to that artifact and commit
+        env:
+          TAG: ${{ steps.resolve.outputs.tag }}
+          API_DIGEST: ${{ steps.resolve.outputs.api_digest }}
+          CLIENT_DIGEST: ${{ steps.resolve.outputs.client_digest }}
+        run: |
+          cd "gitops/${GITOPS_PROD_PATH}"
+          kustomize edit set image \
+            "$API_IMAGE:$TAG@$API_DIGEST" \
+            "$CLIENT_IMAGE:$TAG@$CLIENT_DIGEST"
+          grep -A9 '^images:' kustomization.yaml
+
+          git config user.name "gitea-actions"
+          git config user.email "actions@snow.edu"
+          git commit -am "facultyreview-prod: promote ${TAG} (dispatched by ${{ github.actor }})"
+
+          # Other repos push to this same gitops repo, so main can move between
+          # the clone and the push. Each app only edits its own manifests/<app>/
+          # directory, so a rebase cannot conflict.
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            if git push origin main 2>/dev/null; then pushed=1; break; fi
+            echo "push rejected (attempt ${attempt}/5); rebasing onto origin/main"
+            git pull --rebase origin main || { echo "rebase onto origin/main failed" >&2; exit 1; }
+            sleep $(( (RANDOM % 5) + 2 ))
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "could not push to gitops after 5 attempts" >&2
+            exit 1
+          fi
